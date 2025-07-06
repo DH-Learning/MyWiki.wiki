@@ -150,6 +150,7 @@ Solution: Promises or async/await make this cleaner.
 
 
 # Promise:
+Video link: https://youtu.be/d3jXofmQm44?t=2076   
 A Promise in JavaScript is a built-in object that represents the eventual completion (or failure) of an asynchronous operation and its resulting value.
 
 ### Why Promises?
