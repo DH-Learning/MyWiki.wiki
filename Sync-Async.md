@@ -274,7 +274,7 @@ async function getUserData() {
 }
 ```
 
-#IIFE
+# IIFE
 IIFE stands for Immediately Invoked Function Expression.
 
 It's a function that:
