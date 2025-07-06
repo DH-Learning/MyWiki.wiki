@@ -62,3 +62,89 @@ Hello after 2 seconds
 
 * Async = "Start this, but don’t wait for it. Continue with other work."
 
+
+# Callback
+A callback in JavaScript is a function passed as an argument to another function, which is then executed later (either immediately, after some time, or after some operation completes).
+
+It’s a key concept in asynchronous JavaScript, but callbacks can also be used in synchronous scenarios.
+
+Simple Definition:
+👉 A callback is a function you give to another function, to be "called back" later.
+
+Example:
+```
+function greetUser(name, callback) {
+    console.log('Hi ' + name);
+    callback();
+}
+
+function sayBye() {
+    console.log('Goodbye!');
+}
+
+greetUser('Dileep', sayBye);
+
+```
+Output:
+```
+Hi Dileep
+Goodbye!
+```
+Here, sayBye is passed as a callback and is executed after greetUser prints the greeting.
+
+✅ Example 2: Callback with Asynchronous Code
+```
+console.log('Start');
+
+setTimeout(function() {
+    console.log('This runs after 2 seconds');
+}, 2000);
+
+console.log('End');
+```
+🡪 Output:
+```
+Start
+End
+This runs after 2 seconds
+```
+setTimeout takes a callback function that gets executed after a delay without blocking the rest of the program.
+
+✅ Example 3: Callback for API Simulation
+```
+function fetchData(callback) {
+    setTimeout(() => {
+        console.log('Data fetched');
+        callback(); // Callback runs after fetching
+    }, 2000);
+}
+
+fetchData(() => {
+    console.log('Processing fetched data...');
+});
+```
+🡪 Output:
+```
+Data fetched
+Processing fetched data...
+```
+🔍 Why Callbacks Matter:
+Used for asynchronous tasks (like API calls, reading files, timers).  
+
+Help control the flow of code execution.
+
+Enable reusability and modularity.
+
+⚡ Common Callback Issues:
+Callback Hell: When callbacks are nested too deeply, making code hard to read.
+```
+doTask1(() => {
+    doTask2(() => {
+        doTask3(() => {
+            console.log('All tasks done');
+        });
+    });
+});
+```
+Solution: Promises or async/await make this cleaner.
+
