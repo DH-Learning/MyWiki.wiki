@@ -148,3 +148,77 @@ doTask1(() => {
 ```
 Solution: Promises or async/await make this cleaner.
 
+
+# Promise:
+A Promise in JavaScript is a built-in object that represents the eventual completion (or failure) of an asynchronous operation and its resulting value.
+
+### Why Promises?
+JavaScript is single-threaded. For async tasks like fetching data, we can't wait (block the thread), so Promises help handle asynchronous operations in a clean and manageable way—especially to avoid callback hell.
+
+### States of a Promise
+A Promise has three states:
+
+* Pending – Initial state, not fulfilled or rejected.
+
+* Fulfilled – Operation completed successfully.
+
+* Rejected – Operation failed.
+
+### Creating a Promise
+```
+const myPromise = new Promise((resolve, reject) => {
+  // async task
+  const success = true;
+  if (success) {
+    resolve("Operation successful");
+  } else {
+    reject("Something went wrong");
+  }
+});
+```
+### Using a Promise
+```
+myPromise
+  .then((result) => {
+    console.log(result); // if resolved
+  })
+  .catch((error) => {
+    console.error(error); // if rejected
+  });
+```
+_Note: if the promise returns reject then promise.then() will not get executed. if it returns resolve then .catch will not get executed._
+
+### Real-world Example
+```
+function fetchData() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve("Data fetched");
+    }, 1000);
+  });
+}
+
+fetchData()
+  .then(data => console.log(data))     // "Data fetched"
+  .catch(error => console.error(error));
+```
+
+### Promise Chaining
+You can chain .then() calls:
+```
+fetchData()
+  .then(data => {
+    console.log(data);
+    return "Next step";
+  })
+  .then(step => {
+    console.log(step);
+  });
+```
+
+### Summary
+* A Promise is like a placeholder for a value that will arrive later.
+
+* It helps you write cleaner async code.
+
+* Used with .then(), .catch() or with async/await (a more modern syntax built on top of Promises).
