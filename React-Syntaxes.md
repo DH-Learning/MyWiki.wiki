@@ -176,3 +176,129 @@ export default function Counter() {
 * useSelector → read state
 
 * useDispatch → trigger actions
+
+
+# Saga
+1. Install Redux-Saga
+`npm install redux-saga`
+
+2. Create Reducer
+
+// counterReducer.js
+```
+const initialState = { value: 0 };
+
+function counterReducer(state = initialState, action) {
+  switch (action.type) {
+    case 'INCREMENT':
+      return { ...state, value: state.value + 1 };
+    case 'DECREMENT':
+      return { ...state, value: state.value - 1 };
+    case 'INCREMENT_BY_AMOUNT':
+      return { ...state, value: state.value + action.payload };
+    default:
+      return state;
+  }
+}
+
+export default counterReducer;
+```
+3. Create Actions
+
+// counterActions.js
+```
+export const increment = () => ({ type: 'INCREMENT' });
+export const decrement = () => ({ type: 'DECREMENT' });
+
+// Action that triggers saga
+export const asyncIncrement = () => ({ type: 'ASYNC_INCREMENT' });
+
+// Action saga will dispatch after delay
+export const incrementByAmount = (amount) => ({
+  type: 'INCREMENT_BY_AMOUNT',
+  payload: amount,
+});
+```
+
+4. Create Saga
+
+// counterSaga.js
+```
+import { put, takeEvery, delay } from 'redux-saga/effects';
+import { incrementByAmount } from './counterActions';
+
+// worker saga: does the async work
+function* handleAsyncIncrement() {
+  yield delay(1000); // simulate async work (like API call)
+  yield put(incrementByAmount(1)); // dispatch INCREMENT_BY_AMOUNT
+}
+
+// watcher saga: watches for actions
+export default function* counterSaga() {
+  yield takeEvery('ASYNC_INCREMENT', handleAsyncIncrement);
+}
+```
+5. Setup Store with Saga Middleware
+// store.js
+```
+import { createStore, applyMiddleware, combineReducers } from 'redux';
+import createSagaMiddleware from 'redux-saga';
+import counterReducer from './counterReducer';
+import counterSaga from './counterSaga';
+
+// create saga middleware
+const sagaMiddleware = createSagaMiddleware();
+
+const rootReducer = combineReducers({
+  counter: counterReducer,
+});
+
+const store = createStore(
+  rootReducer,
+  applyMiddleware(sagaMiddleware) // add saga middleware
+);
+
+// run saga
+sagaMiddleware.run(counterSaga);
+
+export default store;
+
+```
+6. Provide Store to React
+// index.js
+```
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { Provider } from 'react-redux';
+import store from './store';
+import App from './App';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <Provider store={store}>
+    <App />
+  </Provider>
+);
+```
+
+7. Use in Component
+```
+// Counter.js
+import React from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { increment, decrement, asyncIncrement } from './counterActions';
+
+export default function Counter() {
+  const count = useSelector((state) => state.counter.value);
+  const dispatch = useDispatch();
+
+  return (
+    <div>
+      <h1>Count: {count}</h1>
+      <button onClick={() => dispatch(increment())}>+1</button>
+      <button onClick={() => dispatch(decrement())}>-1</button>
+      <button onClick={() => dispatch(asyncIncrement())}>+1 (Async Saga)</button>
+    </div>
+  );
+}
+```
